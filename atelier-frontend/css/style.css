@@ -62,7 +62,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background-image: radial-gradient(circle at 15% 18%, rgba(62,103,87,0.03), transparent 18%), radial-gradient(circle at 85% 82%, rgba(184,100,72,0.02), transparent 24%), linear-gradient(180deg, #fbefe6 0%, #f4eadf 55%, #fffefc 100%);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 15px;
@@ -557,6 +557,58 @@ h4 {
   margin: 10px 0 8px;
   font-size: clamp(20px, 2.1vw, 24px);
   line-height: 1.15;
+}
+
+/* Stacked feature cards on the right column */
+.stack-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stack-cards .card-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,252,247,0.97), #ffffff);
+  border: 1px solid rgba(232, 223, 207, 0.9);
+  padding: 26px 28px;
+  border-radius: 18px;
+  box-shadow: 0 18px 48px -32px rgba(22, 26, 32, 0.18);
+  overflow: hidden;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+
+.stack-cards .card-panel::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  width: 8px;
+  height: calc(100% - 24px);
+  background: linear-gradient(180deg, rgba(62,103,87,0.14), rgba(184,100,72,0.08));
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.stack-cards .card-panel:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 64px -32px rgba(22, 26, 32, 0.22);
+}
+
+.stack-cards .card-panel .eyebrow {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.stack-cards .card-panel h4 {
+  margin: 6px 0 8px;
+  font-size: 16px;
+}
+
+.stack-cards .card-panel p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
 }
 
 .hero-card {
