@@ -14,7 +14,7 @@ DB_NAME = os.getenv("DB_NAME", "ecommerce_db")
 
 
 SQLALCHEMY_DATABASE_URL = (
-    f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+    "postgresql://neondb_owner:npg_6JBE0cinaPWv@ep-sparkling-surf-bihtzut9-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
 
 )
 
