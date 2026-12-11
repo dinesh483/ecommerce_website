@@ -5,13 +5,16 @@
    ========================================================= */
 
 const API = (() => {
-  const DEFAULT_BASE = "http://127.0.0.1:8000";
-  const FALLBACK_BASES = [
-    "http://127.0.0.1:8000",
-    "http://127.0.0.1:8001",
-    "http://localhost:8000",
-    "http://localhost:8001"
-  ];
+  // Live backend on Render
+  const PRODUCTION_BASE = "https://ecommerce-website-u07x.onrender.com";
+  const DEFAULT_BASE = PRODUCTION_BASE;
+
+  // Local backends are only tried when the frontend itself runs locally,
+  // so a deployed site never wastes time calling localhost.
+  const IS_LOCAL_PAGE = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+  const FALLBACK_BASES = IS_LOCAL_PAGE
+    ? [PRODUCTION_BASE, "http://127.0.0.1:8000", "http://localhost:8000"]
+    : [PRODUCTION_BASE];
   const SAVED_BASE_KEY = "atelier_api_base";
   const CACHE_TTL_MS = 30 * 1000;
   const CACHE_PREFIX = "atelier_cache:";
@@ -57,7 +60,9 @@ const API = (() => {
     }
   }
 
-  let base = normalizeBase(localStorage.getItem(SAVED_BASE_KEY)) || DEFAULT_BASE;
+  let saved = normalizeBase(localStorage.getItem(SAVED_BASE_KEY));
+  if (!IS_LOCAL_PAGE && /localhost|127\.0\.0\.1/.test(saved)) saved = "";
+  let base = saved || DEFAULT_BASE;
 
   function getBase() { return base; }
   function setBase(url) {
@@ -213,10 +218,6 @@ const API = (() => {
       return result;
     },
     getProduct: (id) => request(`/products/${id}`),
-    createProduct: (payload) => request("/products/", { method: "POST", body: payload, auth: true }),
-    updateProduct: (id, payload) => request(`/products/${id}`, { method: "PUT", body: payload, auth: true }),
-    updateStock: (id, delta) => request(`/products/${id}/stock?quantity_change=${delta}`, { method: "PATCH", auth: true }),
-    deleteProduct: (id) => request(`/products/${id}`, { method: "DELETE", auth: true }),
 
     // ---- orders ----
     createOrder: (payload) => request("/orders/", { method: "POST", body: payload, auth: true }),

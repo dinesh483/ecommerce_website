@@ -22,7 +22,7 @@ to your existing FastAPI + MySQL backend (`/auth`, `/products`, `/categories`,
    `file://` — a local server is more reliable.)
 
 3. **Point it at your backend.** There's a small pill in the bottom-left corner
-   of every page showing the current API URL (defaults to `http://127.0.0.1:8000`).
+   of every page showing the current API URL (defaults to the live Render backend `https://ecommerce-website-u07x.onrender.com`).
    Click it to change the address if your backend runs elsewhere (a different
    port, a deployed URL, etc). It's saved in `localStorage`.
 

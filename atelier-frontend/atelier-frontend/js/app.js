@@ -194,7 +194,7 @@ function injectShell() {
           <p style="color:var(--muted);font-size:13px;margin-top:0;">Atelier talks to your FastAPI backend directly from this browser. Point it at your server's base URL.</p>
           <div class="field">
             <label>API base URL</label>
-            <input type="text" id="api-base-input" placeholder="http://127.0.0.1:8000" />
+            <input type="text" id="api-base-input" placeholder="https://ecommerce-website-u07x.onrender.com" />
           </div>
         </div>
         <div class="modal-foot">
